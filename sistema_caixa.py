@@ -123,14 +123,11 @@ def escolher_pagamento(total_cadastrados):
 
 
 
-def processar_dinheiro(valor_final):      
-    valor_pago = troco = 0
-    # ===== Valor final =====
-    
-
+def processar_dinheiro(valor_final):
 # ===== Valor pago e troco =====
-    
-    
+    valor_pago = troco = 0
+
+
     while valor_pago < valor_final:
         valor_pago = float(input("Informe o valor pago: R$"))
 
@@ -139,6 +136,54 @@ def processar_dinheiro(valor_final):
 
     troco = valor_pago - valor_final
     return valor_pago, troco
+
+
+
+def gerar_recibo(produtos, nome_cliente, maiorSub,subMaior, maiorUnid, unidMaior, desconto, valor_final, valor_pago, troco, forma_pagamento, total_cadastrados):
+    largura = 35
+
+    print("\n" + "=" * largura)
+    print("RECIBO".center(largura))
+    print("=" * largura)
+
+    print(f"Cliente: {nome_cliente}")
+    print("=" * largura)
+
+    for numero, produto in enumerate(produtos, start=1):
+
+        print(f"PRODUTO {numero}".center(largura))
+        print(f"Nome: {produto['nome']}")
+        print(f"Preço Unitário: R$ {produto['preço']:.2f}")
+        print(f"Quantidade: {produto['quantidade']}")
+        print(f"Subtotal: R$ {produto['subtotal']:.2f}")
+        print("-" * largura)
+
+    print("RESUMO COMPRA".center(largura))
+
+    print('-' * largura)
+    print(f'Maior subtotal: {maiorSub} - R$ {subMaior:.2f}')
+    print(f'Maior quantidade: {maiorUnid} - {unidMaior} Unidades')
+
+    print('-' *  largura) 
+
+    print(f"Total da compra:   R${total_cadastrados:.2f}")
+    print(f"Forma Pagamento:   {forma_pagamento}")
+    if forma_pagamento in ["PIX", "Dinheiro"]:
+        print(f"Desconto:           R${desconto:.2f}")
+
+    if forma_pagamento in ["PIX", "Cartão"]:
+        print(f"Valor Final:        R${valor_final:.2f}")
+    else:
+        print(f'Valor Final:        R${valor_final:.2f}')
+        print(f'Valor Pago:         R${valor_pago:.2f}')
+        print(f"Troco:              R${troco:.2f}")
+
+
+    print("=" * largura)
+    print(f"Obrigado, {nome_cliente}.".center(largura))
+    print("Volte sempre!".center(largura))
+    print("=" * largura)
+
 # ===== PROGRAMA PRINCIPAL =====
 exibir_titulo('SISTEMA CAIXA')
 
@@ -165,49 +210,7 @@ if forma_pagamento == "Dinheiro":
  
 print(f'Esse foi o total do subtotal da compra:R${total_cadastrados}')
 
-
 # ===== Impressão do recibo =====
-
-largura = 35
-
-print("\n" + "=" * largura)
-print("RECIBO".center(largura))
-print("=" * largura)
-
-print(f"Cliente: {nome_cliente}")
-print("=" * largura)
-
-for numero, produto in enumerate(produtos, start=1):
-
-    print(f"PRODUTO {numero}".center(largura))
-    print(f"Nome: {produto['nome']}")
-    print(f"Preço Unitário: R$ {produto['preço']:.2f}")
-    print(f"Quantidade: {produto['quantidade']}")
-    print(f"Subtotal: R$ {produto['subtotal']:.2f}")
-    print("-" * largura)
-
-print("RESUMO COMPRA".center(largura))
-
-print('-' * largura)
-print(f'Maior subtotal: {maiorSub} - R$ {subMaior:.2f}')
-print(f'Maior quantidade: {maiorUnid} - {unidMaior} Unidades')
-
-print('-' *  largura) 
-
-print(f"Total da compra:   R${total_cadastrados:.2f}")
-print(f"Forma Pagamento:   {forma_pagamento}")
-if forma_pagamento in ["PIX", "Dinheiro"]:
-    print(f"Desconto:           R${desconto:.2f}")
-
-if forma_pagamento in ["PIX", "Cartão"]:
-    print(f"Valor Final:        R${valor_final:.2f}")
-else:
-    print(f'Valor Final:        R${valor_final:.2f}')
-    print(f'Valor Pago:         R${valor_pago:.2f}')
-    print(f"Troco:              R${troco:.2f}")
+gerar_recibo(produtos, nome_cliente, maiorSub,subMaior, maiorUnid, unidMaior, desconto, valor_final, valor_pago, troco, forma_pagamento, total_cadastrados)   
 
 
-print("=" * largura)
-print(f"Obrigado, {nome_cliente}.".center(largura))
-print("Volte sempre!".center(largura))
-print("=" * largura)
