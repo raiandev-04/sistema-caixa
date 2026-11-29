@@ -121,6 +121,24 @@ def escolher_pagamento(total_cadastrados):
 
     return desconto, forma_pagamento
 
+
+
+def processar_dinheiro(valor_final):      
+    valor_pago = troco = 0
+    # ===== Valor final =====
+    
+
+# ===== Valor pago e troco =====
+    
+    
+    while valor_pago < valor_final:
+        valor_pago = float(input("Informe o valor pago: R$"))
+
+        if valor_pago < valor_final:
+            print("\nValor insuficiente para concluir a compra.")
+
+    troco = valor_pago - valor_final
+    return valor_pago, troco
 # ===== PROGRAMA PRINCIPAL =====
 exibir_titulo('SISTEMA CAIXA')
 
@@ -133,40 +151,20 @@ tipos_produtos = int(input('Quantos produtos diferentes serão cadastrados? '))
 
 produtos, total_cadastrados = cadastrar_produtos(tipos_produtos)
 
-maiorSub, subMaior, unidMaior, maiorUnid = calcular_estatisticas(produtos)
-
-
 total_cadastrados = menu_comprar(produtos, total_cadastrados)
+
+maiorSub, subMaior, unidMaior, maiorUnid = calcular_estatisticas(produtos)
 
 desconto, forma_pagamento = escolher_pagamento(total_cadastrados)
 
- 
-print(f'Esse foi o total do subtotal da compra:R${total_cadastrados} ')
-
-
-#Chamando a funçao para identificar os maiores valores registrados
-calcular_estatisticas(produtos)
-
-
-
-# ===== Forma de pagamento =====
-escolher_pagamento(total_cadastrados)
-
-         
-valor_pago = troco = 0
-# ===== Valor final =====
 valor_final = total_cadastrados - desconto
+valor_pago = troco = 0
 
-# ===== Valor pago e troco =====
 if forma_pagamento == "Dinheiro":
+    valor_pago, troco = processar_dinheiro(valor_final)
+ 
+print(f'Esse foi o total do subtotal da compra:R${total_cadastrados}')
 
-    while valor_pago < valor_final:
-        valor_pago = float(input("Informe o valor pago: R$"))
-
-        if valor_pago < valor_final:
-            print("\nValor insuficiente para concluir a compra.")
-
-    troco = valor_pago - valor_final
 
 # ===== Impressão do recibo =====
 
