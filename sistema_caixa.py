@@ -88,6 +88,39 @@ def calcular_estatisticas(produtos):
     return maiorSub, subMaior, unidMaior, maiorUnid
 
 
+def escolher_pagamento(total_cadastrados):
+# Valores iniciais
+    desconto = 0
+    forma_pagamento = ""
+    
+    while True:
+
+        opcao_pagamento = int(input(
+            "\nEscolha a forma de pagamento:\n"
+            "1 - PIX\n"
+            "2 - Dinheiro\n"
+            "3 - Cartão\n"
+            "Opção: "
+        ))
+
+        if opcao_pagamento == 1:
+            desconto = total_cadastrados * 0.10
+            forma_pagamento = "PIX"
+            break
+
+        elif opcao_pagamento == 2:
+            desconto = total_cadastrados * 0.05
+            forma_pagamento = "Dinheiro"
+            break
+
+        elif opcao_pagamento == 3:
+            forma_pagamento = "Cartão"
+            break
+        else:
+            print('Operação invalida.')
+
+    return desconto, forma_pagamento
+
 # ===== PROGRAMA PRINCIPAL =====
 exibir_titulo('SISTEMA CAIXA')
 
@@ -104,6 +137,9 @@ maiorSub, subMaior, unidMaior, maiorUnid = calcular_estatisticas(produtos)
 
 
 total_cadastrados = menu_comprar(produtos, total_cadastrados)
+
+desconto, forma_pagamento = escolher_pagamento(total_cadastrados)
+
  
 print(f'Esse foi o total do subtotal da compra:R${total_cadastrados} ')
 
@@ -114,36 +150,10 @@ calcular_estatisticas(produtos)
 
 
 # ===== Forma de pagamento =====
+escolher_pagamento(total_cadastrados)
 
-# Valores iniciais
-desconto = valor_pago = troco = 0
-forma_pagamento = ""
-
-while True:
-    opcao_pagamento = int(input(
-        "\nEscolha a forma de pagamento:\n"
-        "1 - PIX\n"
-        "2 - Dinheiro\n"
-        "3 - Cartão\n"
-        "Opção: "
-    ))
-
-    if opcao_pagamento == 1:
-        desconto = total_cadastrados * 0.10
-        forma_pagamento = "PIX"
-        break
-
-    elif opcao_pagamento == 2:
-        desconto = total_cadastrados * 0.05
-        forma_pagamento = "Dinheiro"
-        break
-
-    elif opcao_pagamento == 3:
-        forma_pagamento = "Cartão"
-        break
-    else:
-        print('Operação invalida.')
-        
+         
+valor_pago = troco = 0
 # ===== Valor final =====
 valor_final = total_cadastrados - desconto
 
@@ -188,13 +198,15 @@ print('-' *  largura)
 
 print(f"Total da compra:   R${total_cadastrados:.2f}")
 print(f"Forma Pagamento:   {forma_pagamento}")
-if opcao_pagamento in [1,2]: print(f"Desconto:          R${desconto:.2f}")
-if opcao_pagamento in [1, 3]:
+if forma_pagamento in ["PIX", "Dinheiro"]:
+    print(f"Desconto:           R${desconto:.2f}")
+
+if forma_pagamento in ["PIX", "Cartão"]:
     print(f"Valor Final:        R${valor_final:.2f}")
 else:
     print(f'Valor Final:        R${valor_final:.2f}')
     print(f'Valor Pago:         R${valor_pago:.2f}')
-    print(f"Troco:             R${troco:.2f}")
+    print(f"Troco:              R${troco:.2f}")
 
 
 print("=" * largura)
