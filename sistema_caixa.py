@@ -71,6 +71,23 @@ def remover_produto(produtos, total_cadastrados):
     return total_cadastrados
 
 
+#Analisa os produtos da compra para identificar os maiores valores registrados
+def calcular_estatisticas(produtos):
+    subMaior = unidMaior = 0
+    maiorSub = maiorUnid = ''
+    for prod in produtos:
+    #Compara os subtotais e guarda o produto com o maior valor
+        if prod['subtotal'] > subMaior:
+            subMaior = prod['subtotal']
+            maiorSub = prod['nome']
+        # Compara as quantidades e guarda o produto com mais unidades
+        if prod['quantidade'] > unidMaior:
+            unidMaior = prod['quantidade']
+            maiorUnid = prod['nome']
+
+    return maiorSub, subMaior, unidMaior, maiorUnid
+
+
 # ===== PROGRAMA PRINCIPAL =====
 exibir_titulo('SISTEMA CAIXA')
 
@@ -83,26 +100,17 @@ tipos_produtos = int(input('Quantos produtos diferentes serão cadastrados? '))
 
 produtos, total_cadastrados = cadastrar_produtos(tipos_produtos)
 
+maiorSub, subMaior, unidMaior, maiorUnid = calcular_estatisticas(produtos)
 
-subMaior = unidMaior = 0
-maiorSub = maiorUnid = ''
 
 total_cadastrados = menu_comprar(produtos, total_cadastrados)
  
 print(f'Esse foi o total do subtotal da compra:R${total_cadastrados} ')
 
 
-#Analisa os produtos da compra para identificar os maiores valores registrados
-for prod in produtos:
+#Chamando a funçao para identificar os maiores valores registrados
+calcular_estatisticas(produtos)
 
-    #Compara os subtotais e guarda o produto com o maior valor
-    if prod['subtotal'] > subMaior:
-        subMaior = prod['subtotal']
-        maiorSub = prod['nome']
-    # Compara as quantidades e guarda o produto com mais unidades
-    if prod['quantidade'] > unidMaior:
-        unidMaior = prod['quantidade']
-        maiorUnid = prod['nome']
 
 
 # ===== Forma de pagamento =====
