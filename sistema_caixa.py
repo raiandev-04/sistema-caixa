@@ -1,37 +1,19 @@
-def exibir_titulo(msg):
 
+# ===== FUNÇÕES =====
+
+def exibir_titulo(msg):
     print('=' * len(msg))
     print(msg.center(10))
     print('=' * len(msg))
 
 
-exibir_titulo('SISTEMA CAIXA') 
-
 def exibir_subtitulo(txt):
-            print('-' * len(txt))
-            print(txt)
-            print('-' * len(txt))
+    print('-' * len(txt))
+    print(txt)
+    print('-' * len(txt))
 
-
-def listar_produtos(produtos):
-    for numero, produto in enumerate(produtos, start=1):
-        print(f'{numero} - {produto["nome"]}')
-   
-total_cadastrados = 0
-subMaior= unidMaior = 0
-maiorSub = maiorUnid =''
-
-# ===== Entrada de dados =====
-nome_cliente = input("Informe seu nome: ")
-produtos = []
-produto = {}
-
-print(f'Seja bem vindo Sr(a).{nome_cliente}.')
-
-#Produtos Cadastrados
 
 def cadastrar_produtos(tipos_produtos):
-    
     produtos = []
     total_cadastrados = 0 
 
@@ -45,10 +27,38 @@ def cadastrar_produtos(tipos_produtos):
         produtos.append(produto)# O Dicionario é adicionada à lista de produtos
     return produtos, total_cadastrados
 
+
+def listar_produtos(produtos):
+    for numero, produto in enumerate(produtos, start=1):
+        print(f'{numero} - {produto["nome"]}')
+
+
+def remover_produto(produtos, total_cadastrados):
+    remover = int(input('Digite o número do produto que deseja remover: '))
+    produto_removido = produtos.pop(remover - 1)
+    total_cadastrados -= produto_removido['subtotal']
+    print("-" * 35)
+    print(f'{produto_removido["nome"]} foi removido.')
+    print("-" * 35)
+    return total_cadastrados
+
+
+# ===== PROGRAMA PRINCIPAL =====
+exibir_titulo('SISTEMA CAIXA')
+
+nome_cliente = input("Informe seu nome: ")
+
+print(f'Seja bem vindo Sr(a).{nome_cliente}.')
+
+
 tipos_produtos = int(input('Quantos produtos diferentes serão cadastrados? '))
+
 produtos, total_cadastrados = cadastrar_produtos(tipos_produtos)
 
-#Laço de repetição que permite o usuario escolha uma condição verdadeira
+subMaior = unidMaior = 0
+maiorSub = maiorUnid = ''
+
+
 while True:
     menu= int(input('Digite uma opção:\n' \
     '1 - Finalizar compra\n' \
@@ -63,24 +73,17 @@ while True:
     elif menu == 2:
         exibir_subtitulo('Produtos Cadastrados')
         listar_produtos(produtos)
-        remover = int(input('Digite o número do produto que deseja remover: '))
-        produto_removido = produtos.pop(remover - 1)
-        total_cadastrados -= produto_removido['subtotal']
-        print("-" * 35)
-        print(f'{produto_removido["nome"]} foi removido.')
-        print("-" * 35)
+        total_cadastrados = remover_produto(produtos, total_cadastrados)
 
     elif menu == 3:
         exibir_subtitulo('Produtos Cadastrados')
-        for numero, produto in enumerate(produtos, start=1):
-            print(f'{numero} - {produto["nome"]}')
+        listar_produtos(produtos)
         print(f'Você cadastrou: {len(produtos)} produtos')
     else:
         exibir_subtitulo('Produtos Cadastrados')
         print('Opção inválida!')
 
 print(f'Esse foi o total do subtotal da compra:R${total_cadastrados} ')
-
 
 
 #Analisa os produtos da compra para identificar os maiores valores registrados
@@ -184,4 +187,3 @@ print("=" * largura)
 print(f"Obrigado, {nome_cliente}.".center(largura))
 print("Volte sempre!".center(largura))
 print("=" * largura)
-
