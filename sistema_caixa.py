@@ -33,6 +33,34 @@ def listar_produtos(produtos):
         print(f'{numero} - {produto["nome"]}')
 
 
+def menu_comprar(produtos, total_cadastrados):
+  while True:
+    menu= int(input('Digite uma opção:\n' \
+    '1 - Finalizar compra\n' \
+    '2 - Remover produto\n' \
+    '3 - Ver quantidade de produtos cadastrados\n' \
+    'Opção escolhida:'))
+    
+    if menu == 1:
+        print('Compra finalizada')
+        return total_cadastrados
+
+    elif menu == 2:
+        exibir_subtitulo('Produtos Cadastrados')
+        listar_produtos(produtos)
+        total_cadastrados = remover_produto(produtos, total_cadastrados)
+        
+
+    elif menu == 3:
+        exibir_subtitulo('Produtos Cadastrados')
+        listar_produtos(produtos)
+        print(f'Você cadastrou: {len(produtos)} produtos')
+        
+    else:
+        exibir_subtitulo('Produtos Cadastrados')
+        print('Opção inválida!')
+
+
 def remover_produto(produtos, total_cadastrados):
     remover = int(input('Digite o número do produto que deseja remover: '))
     produto_removido = produtos.pop(remover - 1)
@@ -55,34 +83,12 @@ tipos_produtos = int(input('Quantos produtos diferentes serão cadastrados? '))
 
 produtos, total_cadastrados = cadastrar_produtos(tipos_produtos)
 
+
 subMaior = unidMaior = 0
 maiorSub = maiorUnid = ''
 
-
-while True:
-    menu= int(input('Digite uma opção:\n' \
-    '1 - Finalizar compra\n' \
-    '2 - Remover produto\n' \
-    '3 - Ver quantidade de produtos cadastrados\n' \
-    'Opção escolhida:'))
-    
-    if menu == 1:
-        print('Compra finalizada')
-        break
-
-    elif menu == 2:
-        exibir_subtitulo('Produtos Cadastrados')
-        listar_produtos(produtos)
-        total_cadastrados = remover_produto(produtos, total_cadastrados)
-
-    elif menu == 3:
-        exibir_subtitulo('Produtos Cadastrados')
-        listar_produtos(produtos)
-        print(f'Você cadastrou: {len(produtos)} produtos')
-    else:
-        exibir_subtitulo('Produtos Cadastrados')
-        print('Opção inválida!')
-
+total_cadastrados = menu_comprar(produtos, total_cadastrados)
+ 
 print(f'Esse foi o total do subtotal da compra:R${total_cadastrados} ')
 
 
