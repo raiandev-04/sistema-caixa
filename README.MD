@@ -232,6 +232,39 @@ O sistema passou a identificar o produto com maior subtotal e o produto com maio
 
 O projeto foi sendo construído de forma incremental, acompanhando minha evolução nos estudos.
 
+### Implementação de funções
+
+Nesta etapa, o Sistema Caixa passou por uma refatoração, organizando o código em funções para melhorar sua legibilidade, manutenção e reutilização.
+
+Foram implementadas **10 funções**, cada uma com uma responsabilidade específica:
+
+| Função | Responsabilidade |
+|---|---|
+| `exibir_titulo()` | Exibe o título do sistema. |
+| `exibir_subtitulo()` | Exibe subtítulos e separadores. |
+| `cadastrar_produtos()` | Cadastra os produtos e calcula o total da compra. |
+| `listar_produtos()` | Lista os produtos cadastrados. |
+| `menu_comprar()` | Gerencia as opções disponíveis antes da finalização. |
+| `remover_produto()` | Remove produtos e atualiza o valor total. |
+| `calcular_estatisticas()` | Identifica os produtos com maior subtotal e quantidade. |
+| `escolher_pagamento()` | Define a forma de pagamento e calcula os descontos. |
+| `processar_dinheiro()` | Valida o pagamento em dinheiro e calcula o troco. |
+| `gerar_recibo()` | Exibe o recibo completo da compra. |
+
+**Conceitos praticados nesta etapa:**
+
+- Criação e chamada de funções com `def`.
+- Passagem de argumentos e parâmetros.
+- Utilização de `return` para devolver resultados.
+- Retorno de múltiplos valores.
+- Organização da ordem de execução das funções.
+- Separação das responsabilidades do código.
+- Redução de repetições desnecessárias.
+
+Com essa implementação, o programa principal passou a organizar a execução das funções, enquanto cada função ficou responsável por uma parte específica do sistema.
+
+A refatoração manteve as funcionalidades existentes, tornando o código mais organizado e facilitando futuras melhorias.
+
 ### Primeira versão
 
 - Cadastro de um produto
@@ -331,7 +364,6 @@ Algumas melhorias que pretendo explorar futuramente:
 - Tratar entradas que não sejam números
 - Permitir adicionar novos produtos pelo próprio menu
 - Permitir realizar uma nova venda sem reiniciar o programa
-- Separar partes do sistema em funções
 - Criar histórico de vendas
 - Salvar dados em arquivos
 - Trabalhar com tratamento de erros
@@ -362,6 +394,7 @@ Variáveis
 → Tuplas
 → Listas
 → Dicionários
+→ Funçoes
 ```
 
 Novas funcionalidades serão adicionadas conforme o avanço nos estudos de Python.
