@@ -1,18 +1,18 @@
 
 # ===== FUNÇÕES =====
-
+# ----- TITULO -----
 def exibir_titulo(msg):
     print('=' * len(msg))
     print(msg.center(10))
     print('=' * len(msg))
 
-
+#----- SUBTITULO ------
 def exibir_subtitulo(txt):
     print('-' * len(txt))
     print(txt)
     print('-' * len(txt))
 
-
+#----- CADASTRO DE PRODUTOS ------
 def cadastrar_produtos(tipos_produtos):
     produtos = []
     total_cadastrados = 0 
@@ -27,12 +27,12 @@ def cadastrar_produtos(tipos_produtos):
         produtos.append(produto)# O Dicionario é adicionada à lista de produtos
     return produtos, total_cadastrados
 
-
+# ----- LISTA PRODUTOS -----
 def listar_produtos(produtos):
     for numero, produto in enumerate(produtos, start=1):
         print(f'{numero} - {produto["nome"]}')
 
-
+# ----- MENU -----
 def menu_comprar(produtos, total_cadastrados):
   while True:
     menu= int(input('Digite uma opção:\n' \
@@ -60,7 +60,7 @@ def menu_comprar(produtos, total_cadastrados):
         exibir_subtitulo('Produtos Cadastrados')
         print('Opção inválida!')
 
-
+#----- REMOVE PRODUTO -----
 def remover_produto(produtos, total_cadastrados):
     remover = int(input('Digite o número do produto que deseja remover: '))
     produto_removido = produtos.pop(remover - 1)
@@ -87,7 +87,7 @@ def calcular_estatisticas(produtos):
 
     return maiorSub, subMaior, unidMaior, maiorUnid
 
-
+#----- FORMA DE PAGAMENTO -----
 def escolher_pagamento(total_cadastrados):
 # Valores iniciais
     desconto = 0
@@ -122,7 +122,7 @@ def escolher_pagamento(total_cadastrados):
     return desconto, forma_pagamento
 
 
-
+#----- CALCULO DA CONTA -----
 def processar_dinheiro(valor_final):
 # ===== Valor pago e troco =====
     valor_pago = troco = 0
@@ -138,7 +138,7 @@ def processar_dinheiro(valor_final):
     return valor_pago, troco
 
 
-
+#----- RECIBO -----
 def gerar_recibo(produtos, nome_cliente, maiorSub,subMaior, maiorUnid, unidMaior, desconto, valor_final, valor_pago, troco, forma_pagamento, total_cadastrados):
     largura = 35
 
